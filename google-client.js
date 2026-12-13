@@ -1,8 +1,8 @@
 /**
  * Google OAuth2 token manager + GA4 API client (shareable / stdio version).
  *
- * Loads credentials from env vars first, then ~/.was-ga4-mcp/config.json
- * (created by `npx -y was-ga4-mcp auth`).
+ * Loads credentials from env vars first, then ~/.iammalek-ga4-mcp/config.json
+ * (created by `npx -y iammalek-ga4-mcp auth`).
  */
 
 import { readFileSync } from 'node:fs';
@@ -17,9 +17,9 @@ const REFRESH_TOKEN = process.env.GOOGLE_REFRESH_TOKEN || saved.refresh_token;
 
 if (!CLIENT_ID || !CLIENT_SECRET || !REFRESH_TOKEN) {
   console.error(
-    'WAS GA4 MCP — not configured yet.\n\n' +
+    'iammalek GA4 MCP — not configured yet.\n\n' +
     'First-time setup: open a terminal and run\n\n' +
-    '    npx -y github:mnsmasum62786/was-ga4-mcp auth\n\n' +
+    '    npx -y github:iammalekk/iammalek-ga4-mcp auth\n\n' +
     'You will be asked for your Google OAuth client_id + secret; then a browser\n' +
     'window opens for Google sign-in. Credentials are saved to\n' +
     CONFIG_FILE + ' and Claude can connect.'

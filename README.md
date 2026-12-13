@@ -1,4 +1,4 @@
-# WAS GA4 MCP
+# iammalek GA4 MCP
 
 Query and manage Google Analytics 4 from Claude Desktop, Cursor, or any MCP-compatible client using natural language. 31 tools cover the full GA4 Data API (reports, real-time, pivots) + Admin API (properties, streams, conversions, custom dimensions/metrics, audiences, BigQuery links, user management).
 
@@ -28,20 +28,20 @@ Query and manage Google Analytics 4 from Claude Desktop, Cursor, or any MCP-comp
 4. https://console.cloud.google.com/apis/credentials
    - **Create credentials → OAuth client ID**
    - Application type: **Desktop app**
-   - Name: anything (e.g. "WAS GA4 MCP")
+   - Name: anything (e.g. "iammalek GA4 MCP")
    - **Create** → copy the **Client ID** and **Client secret** from the dialog
 
 ### Step 2 — Connect with one terminal command
 
 ```bash
-npx -y github:mnsmasum62786/was-ga4-mcp auth
+npx -y github:iammalekk/iammalek-ga4-mcp auth
 ```
 
 The tool will:
 1. Ask you to paste your **Client ID**
 2. Ask you to paste your **Client Secret**
 3. Open your browser to Google sign-in
-4. After you click **Allow**, save everything to `~/.was-ga4-mcp/config.json`
+4. After you click **Allow**, save everything to `~/.iammalek-ga4-mcp/config.json`
 
 ### Step 3 — Add 4 lines to Claude Desktop config
 
@@ -55,9 +55,9 @@ Paste (merge with any existing `mcpServers`):
 ```json
 {
   "mcpServers": {
-    "WAS GA4 MCP": {
+    "iammalek GA4 MCP": {
       "command": "npx",
-      "args": ["-y", "github:mnsmasum62786/was-ga4-mcp"]
+      "args": ["-y", "github:iammalekk/iammalek-ga4-mcp"]
     }
   }
 }
@@ -72,11 +72,11 @@ Returns a snapshot of all GA4 accounts + properties you can access.
 ## Useful commands
 
 ```bash
-npx -y github:mnsmasum62786/was-ga4-mcp           # Start MCP (Claude calls this)
-npx -y github:mnsmasum62786/was-ga4-mcp auth      # Connect / re-connect
-npx -y github:mnsmasum62786/was-ga4-mcp logout    # Delete saved credentials
-npx -y github:mnsmasum62786/was-ga4-mcp status    # Show config
-npx -y github:mnsmasum62786/was-ga4-mcp help      # Usage
+npx -y github:iammalekk/iammalek-ga4-mcp           # Start MCP (Claude calls this)
+npx -y github:iammalekk/iammalek-ga4-mcp auth      # Connect / re-connect
+npx -y github:iammalekk/iammalek-ga4-mcp logout    # Delete saved credentials
+npx -y github:iammalekk/iammalek-ga4-mcp status    # Show config
+npx -y github:iammalekk/iammalek-ga4-mcp help      # Usage
 ```
 
 ## What you can ask Claude
@@ -126,11 +126,11 @@ Each user has their own Google Cloud project + OAuth client. Your API quota is y
 
 ## Security notes
 
-- Credentials live only in `~/.was-ga4-mcp/config.json` on your machine with `0600` permissions
+- Credentials live only in `~/.iammalek-ga4-mcp/config.json` on your machine with `0600` permissions
 - stdio transport — no inbound HTTP port, no network exposure
 - Refresh token never expires if you're admin of your own OAuth app
 - Revoke at https://myaccount.google.com/permissions any time
-- Remove local copy: `npx -y github:mnsmasum62786/was-ga4-mcp logout`
+- Remove local copy: `npx -y github:iammalekk/iammalek-ga4-mcp logout`
 
 ## Multi-account setup
 
@@ -141,7 +141,7 @@ If you manage GA4 for multiple Google accounts, generate a token per account and
   "mcpServers": {
     "GA4 — My Agency": {
       "command": "npx",
-      "args": ["-y", "github:mnsmasum62786/was-ga4-mcp"],
+      "args": ["-y", "github:iammalekk/iammalek-ga4-mcp"],
       "env": {
         "GOOGLE_CLIENT_ID": "shared-client.apps.googleusercontent.com",
         "GOOGLE_CLIENT_SECRET": "shared-secret",
@@ -150,7 +150,7 @@ If you manage GA4 for multiple Google accounts, generate a token per account and
     },
     "GA4 — Client 1": {
       "command": "npx",
-      "args": ["-y", "github:mnsmasum62786/was-ga4-mcp"],
+      "args": ["-y", "github:iammalekk/iammalek-ga4-mcp"],
       "env": {
         "GOOGLE_CLIENT_ID": "shared-client.apps.googleusercontent.com",
         "GOOGLE_CLIENT_SECRET": "shared-secret",

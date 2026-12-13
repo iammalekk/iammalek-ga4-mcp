@@ -3,7 +3,7 @@
  *
  * Prompts for client_id + client_secret, spawns a local HTTP server on a random
  * port, opens browser to Google sign-in, captures the auth code, exchanges for
- * a refresh_token, saves to ~/.was-ga4-mcp/config.json (mode 0600).
+ * a refresh_token, saves to ~/.iammalek-ga4-mcp/config.json (mode 0600).
  */
 
 import { createServer } from 'node:http';
@@ -34,7 +34,7 @@ function openBrowser(url) {
 }
 
 const SUCCESS_HTML = `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>WAS GA4 MCP — Connected</title>
+<html><head><meta charset="utf-8"><title>iammalek GA4 MCP — Connected</title>
 <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:520px;margin:80px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
 h1{font-size:24px;margin:0 0 16px}.box{background:#f3f7f4;border:1px solid #c8e0d2;border-radius:10px;padding:24px}
 p{margin:0 0 12px}.ok{color:#0a7f3f;font-weight:600}</style></head>
@@ -46,7 +46,7 @@ p{margin:0 0 12px}.ok{color:#0a7f3f;font-weight:600}</style></head>
 const ERROR_HTML = (msg) => `<!DOCTYPE html><html><body><h1>Auth failed</h1><p>${msg}</p></body></html>`;
 
 export async function runAuthFlow() {
-  console.log('\n=== WAS GA4 MCP — Browser sign-in ===\n');
+  console.log('\n=== iammalek GA4 MCP — Browser sign-in ===\n');
 
   let clientId = process.env.GOOGLE_CLIENT_ID;
   let clientSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -173,9 +173,9 @@ export async function runAuthFlow() {
   console.log('\nLast step — add this to your Claude Desktop config and restart Claude:\n');
   console.log(JSON.stringify({
     mcpServers: {
-      'WAS GA4 MCP': {
+      'iammalek GA4 MCP': {
         command: 'npx',
-        args: ['-y', 'github:mnsmasum62786/was-ga4-mcp'],
+        args: ['-y', 'github:iammalekk/iammalek-ga4-mcp'],
       },
     },
   }, null, 2));

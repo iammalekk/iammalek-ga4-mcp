@@ -14,7 +14,7 @@ function bad(err) {
   return { isError: true, content: [{ type: 'text', text: 'GA4 MCP error:\n' + JSON.stringify({ message: err?.message, status: err?.status, code: err?.code, body: err?.body }, null, 2) }] };
 }
 
-const server = new Server({ name: 'was-ga4-mcp', version: '1.0.0' }, { capabilities: { tools: {} } });
+const server = new Server({ name: 'iammalek-ga4-mcp', version: '1.0.0' }, { capabilities: { tools: {} } });
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: allTools.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema })),
 }));
@@ -26,4 +26,4 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
 });
 
 await server.connect(new StdioServerTransport());
-console.error(`was-ga4-mcp v1.0.0 ready — ${allTools.length} tools loaded`);
+console.error(`iammalek-ga4-mcp v1.0.0 ready — ${allTools.length} tools loaded`);

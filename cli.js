@@ -18,7 +18,7 @@ if (cmd === 'auth') {
 } else if (cmd === 'status') {
   const { readConfigFile } = await import(pathToFileURL(join(__dirname, 'auth.js')).href);
   const cfg = await readConfigFile();
-  if (!cfg) console.log('Not configured. Run `npx -y github:mnsmasum62786/was-ga4-mcp auth` to connect.');
+  if (!cfg) console.log('Not configured. Run `npx -y github:iammalekk/iammalek-ga4-mcp auth` to connect.');
   else {
     console.log(`Config: ${CONFIG_FILE}`);
     console.log(`Saved:  ${cfg.saved_at}`);
@@ -28,30 +28,30 @@ if (cmd === 'auth') {
   process.exit(0);
 } else if (cmd === 'help' || cmd === '--help' || cmd === '-h') {
   console.log(`
-was-ga4-mcp — GA4 MCP server for Claude Desktop / Cursor / any MCP client
+iammalek-ga4-mcp — GA4 MCP server for Claude Desktop / Cursor / any MCP client
 
 Usage:
-  was-ga4-mcp           Start the MCP server (used by Claude Desktop via stdio)
-  was-ga4-mcp auth      Connect with your Google OAuth client + browser sign-in
-  was-ga4-mcp logout    Delete the saved credentials
-  was-ga4-mcp status    Show config status
+  iammalek-ga4-mcp           Start the MCP server (used by Claude Desktop via stdio)
+  iammalek-ga4-mcp auth      Connect with your Google OAuth client + browser sign-in
+  iammalek-ga4-mcp logout    Delete the saved credentials
+  iammalek-ga4-mcp status    Show config status
 
 Quick start:
   1. Create a Google Cloud OAuth Desktop client (5 min, README has steps).
-  2. Run:   npx -y github:mnsmasum62786/was-ga4-mcp auth
+  2. Run:   npx -y github:iammalekk/iammalek-ga4-mcp auth
   3. Add to Claude Desktop config:
        {
          "mcpServers": {
-           "WAS GA4 MCP": { "command": "npx", "args": ["-y", "github:mnsmasum62786/was-ga4-mcp"] }
+           "iammalek GA4 MCP": { "command": "npx", "args": ["-y", "github:iammalekk/iammalek-ga4-mcp"] }
          }
        }
 
-Docs: https://github.com/mnsmasum62786/was-ga4-mcp
+Docs: https://github.com/iammalekk/iammalek-ga4-mcp
 `);
   process.exit(0);
 } else if (!cmd) {
   await import(pathToFileURL(join(__dirname, 'server.js')).href);
 } else {
-  console.error(`Unknown command: "${cmd}". Run "was-ga4-mcp help".`);
+  console.error(`Unknown command: "${cmd}". Run "iammalek-ga4-mcp help".`);
   process.exit(1);
 }
