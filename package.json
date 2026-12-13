@@ -1,7 +1,7 @@
 {
   "name": "iammalek-ga4-mcp",
   "version": "1.0.4",
-  "description": "Shareable GA4 MCP server \u2014 query Google Analytics 4 Data + Admin APIs from any MCP-capable client (Claude Desktop, Cursor, etc.) with your own Google OAuth credentials. 31 tools. Built by WAS (Web Analytics Solution).",
+  "description": "Shareable GA4 MCP server \u2014 query Google Analytics 4 Data + Admin APIs from any MCP-capable client (Claude Desktop, Cursor, etc.) with your own Google OAuth credentials. 31 tools. Maintained by iammalekk.",
   "type": "module",
   "bin": {
     "iammalek-ga4-mcp": "./cli.js"
@@ -27,9 +27,10 @@
     "google-analytics",
     "analytics",
     "claude",
-    "was"
+    "iammalek"
   ],
   "author": "Abdullah Al Masum (Web Analytics Solution)",
+  "maintainers": ["iammalekk"],
   "license": "MIT",
   "homepage": "https://github.com/iammalekk/iammalek-ga4-mcp",
   "repository": {

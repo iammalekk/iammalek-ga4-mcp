@@ -2,7 +2,7 @@
 
 Query and manage Google Analytics 4 from Claude Desktop, Cursor, or any MCP-compatible client using natural language. 31 tools cover the full GA4 Data API (reports, real-time, pivots) + Admin API (properties, streams, conversions, custom dimensions/metrics, audiences, BigQuery links, user management).
 
-100 percent local. Your credentials stay on your machine. Built by [Abdullah Al Masum](https://webanalyticssolution.com) — Web Analytics Solution (WAS). MIT licensed.
+100 percent local. Your credentials stay on your machine. Maintained by iammalekk. MIT licensed.
 
 ## Prerequisites
 
@@ -173,4 +173,4 @@ If you manage GA4 for multiple Google accounts, generate a token per account and
 
 ## License
 
-MIT. Built by [Abdullah Al Masum](https://webanalyticssolution.com).
+MIT — see `LICENSE` for the original copyright and license notice. This fork is maintained by iammalekk.
